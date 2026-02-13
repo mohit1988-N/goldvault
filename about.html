@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Project | GoldVault — Decentralized Gold Investment</title>
+    <meta name="description"
+        content="Learn about the GoldVault project — a blockchain-powered gold investment platform built with Solidity smart contracts for academic demonstration." />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/enhanced.css" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪙</text></svg>" />
+</head>
+
+<body class="has-ticker">
+
+    <!-- Particles -->
+    <div class="bg-particles" aria-hidden="true">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Network Warning -->
+    <div class="network-warning" id="network-warning">
+        ⚠️ You are not connected to the Sepolia Testnet.
+        <button class="btn btn-sm btn-primary" id="switch-network-btn" style="margin-left:12px;">Switch to
+            Sepolia</button>
+    </div>
+
+    <!-- ========== Navigation ========== -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon">🪙</div>
+                <span>GoldVault</span>
+            </a>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">🏠 Home</a></li>
+                <li><a href="invest.html">💰 Invest</a></li>
+                <li><a href="dashboard.html">📊 Dashboard</a></li>
+                <li><a href="history.html">📜 History</a></li>
+                <li><a href="about.html" class="active">ℹ️ About</a></li>
+            </ul>
+
+            <div style="display:flex;align-items:center;gap:8px;">
+                <button class="theme-toggle" aria-label="Toggle theme">
+                    <div class="toggle-thumb"></div>
+                </button>
+                <button class="btn-connect-nav btn-connect-wallet" id="nav-connect-btn">
+                    <span class="wallet-icon">🔗</span>
+                    <span>Connect Wallet</span>
+                </button>
+            </div>
+
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ========== Live Gold Price Ticker ========== -->
+    <div class="gold-ticker">
+        <div class="ticker-item">
+            <span class="ticker-label">Gold/oz:</span>
+            <span class="ticker-value" id="ticker-price-usd">Loading...</span>
+        </div>
+        <div class="ticker-divider"></div>
+        <div class="ticker-item">
+            <span class="ticker-label">Per Gram:</span>
+            <span class="ticker-value" id="ticker-per-gram">--</span>
+        </div>
+        <div class="ticker-divider"></div>
+        <div class="ticker-item">
+            <span class="ticker-label">₹/gram:</span>
+            <span class="ticker-value" id="ticker-price-inr">--</span>
+        </div>
+        <div class="ticker-divider hide-mobile"></div>
+        <div class="ticker-item hide-mobile">
+            <span class="ticker-label">Updated:</span>
+            <span class="ticker-value" id="ticker-time">--:--</span>
+        </div>
+        <div class="ticker-divider"></div>
+        <span class="ticker-status" id="ticker-status">● LOADING</span>
+    </div>
+
+    <!-- ========== Page Header ========== -->
+    <div class="page-header">
+        <div class="container">
+            <h1>ℹ️ About <span
+                    style="background: var(--gradient-gold); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">This
+                    Project</span></h1>
+            <p class="subtitle">Understanding the technology behind decentralized gold investment.</p>
+        </div>
+    </div>
+
+    <!-- ========== About Section ========== -->
+    <section class="about-section">
+        <div class="container">
+
+            <!-- Intro -->
+            <div class="about-intro fade-in-up">
+                <p>
+                    <strong>GoldVault</strong> is an academic project that demonstrates how
+                    blockchain technology and smart contracts can be used to create a
+                    transparent, decentralized investment platform. Built on the
+                    <strong>Ethereum Sepolia Testnet</strong>, it allows users to invest ETH
+                    and receive digital gold units — all without intermediaries or manual processing.
+                </p>
+            </div>
+
+            <!-- Feature Cards -->
+            <div class="about-features">
+                <!-- Smart Contract Automation -->
+                <div class="glass-card feature-card glow fade-in-up">
+                    <div class="feature-icon">🤖</div>
+                    <h3>Smart Contract Automation</h3>
+                    <p>
+                        All investment logic is handled by a Solidity smart contract deployed on
+                        Ethereum. The contract automatically calculates gold grams based on the
+                        ETH sent, eliminating manual errors and delays.
+                    </p>
+                </div>
+
+                <!-- Transparency -->
+                <div class="glass-card feature-card glow fade-in-up" style="animation-delay: 0.1s;">
+                    <div class="feature-icon">👁️</div>
+                    <h3>Full Transparency</h3>
+                    <p>
+                        Every transaction is permanently recorded on the Ethereum blockchain.
+                        Anyone can verify investment amounts, timestamps, and withdrawal activity
+                        using a block explorer like Etherscan.
+                    </p>
+                </div>
+
+                <!-- No Intermediaries -->
+                <div class="glass-card feature-card glow fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="feature-icon">🚫</div>
+                    <h3>No Intermediaries</h3>
+                    <p>
+                        There is no bank, broker, or middleman involved. Users interact directly
+                        with the smart contract through their MetaMask wallet. This reduces costs
+                        and increases trust.
+                    </p>
+                </div>
+
+                <!-- Security -->
+                <div class="glass-card feature-card glow fade-in-up" style="animation-delay: 0.3s;">
+                    <div class="feature-icon">🔐</div>
+                    <h3>Blockchain Security</h3>
+                    <p>
+                        Ethereum's proof-of-stake consensus ensures that the smart contract
+                        cannot be tampered with. Private keys never leave the user's wallet,
+                        and all transactions require explicit approval.
+                    </p>
+                </div>
+
+                <!-- MetaMask Integration -->
+                <div class="glass-card feature-card glow fade-in-up" style="animation-delay: 0.4s;">
+                    <div class="feature-icon">🦊</div>
+                    <h3>MetaMask Integration</h3>
+                    <p>
+                        The website connects to MetaMask, the most popular Ethereum wallet
+                        extension. Users can sign transactions, switch networks, and manage
+                        their accounts seamlessly.
+                    </p>
+                </div>
+
+                <!-- Academic Purpose -->
+                <div class="glass-card feature-card glow fade-in-up" style="animation-delay: 0.5s;">
+                    <div class="feature-icon">🎓</div>
+                    <h3>Academic Purpose</h3>
+                    <p>
+                        This project was built as a final year project for the Smart Contract
+                        subject. It demonstrates real-world application of Solidity, ethers.js,
+                        and Web3 frontend development.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Architecture Diagram -->
+            <div class="glass-card architecture-card glow fade-in-up">
+                <h2>🏗️ System Architecture</h2>
+
+                <div class="arch-flow">
+                    <div class="arch-node">
+                        <div class="node-icon">👤</div>
+                        <div class="node-title">User</div>
+                        <div class="node-desc">Opens website in browser</div>
+                    </div>
+
+                    <div class="arch-arrow">→</div>
+
+                    <div class="arch-node">
+                        <div class="node-icon">🦊</div>
+                        <div class="node-title">MetaMask</div>
+                        <div class="node-desc">Manages wallet & signing</div>
+                    </div>
+
+                    <div class="arch-arrow">→</div>
+
+                    <div class="arch-node">
+                        <div class="node-icon">🌐</div>
+                        <div class="node-title">Frontend (DApp)</div>
+                        <div class="node-desc">HTML + CSS + ethers.js</div>
+                    </div>
+
+                    <div class="arch-arrow">→</div>
+
+                    <div class="arch-node">
+                        <div class="node-icon">📜</div>
+                        <div class="node-title">Smart Contract</div>
+                        <div class="node-desc">Solidity on Sepolia</div>
+                    </div>
+
+                    <div class="arch-arrow">→</div>
+
+                    <div class="arch-node">
+                        <div class="node-icon">⛓️</div>
+                        <div class="node-title">Blockchain</div>
+                        <div class="node-desc">Ethereum Sepolia Testnet</div>
+                    </div>
+                </div>
+
+                <p class="arch-description">
+                    The user interacts with the website (DApp) through their browser. MetaMask
+                    acts as the bridge between the frontend and the Ethereum blockchain. When
+                    the user clicks "Invest" or "Withdraw", the frontend uses
+                    <strong>ethers.js</strong> to create a transaction, which MetaMask signs
+                    and sends to the smart contract deployed on the Sepolia testnet. The
+                    contract executes the logic on-chain, and the results are stored permanently
+                    on the blockchain.
+                </p>
+            </div>
+
+            <!-- Tech Stack -->
+            <div class="glass-card glow fade-in-up" style="margin-top: 30px; padding: 40px;">
+                <h2 style="text-align:center; margin-bottom: 30px; font-size: 1.5rem;">
+                    🛠️ Technology Stack
+                </h2>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                    <div style="text-align:center; padding: 20px;">
+                        <div style="font-size: 2.5rem; margin-bottom: 10px;">📝</div>
+                        <div style="font-weight: 600; margin-bottom: 4px;">Solidity</div>
+                        <div style="font-size: 0.8rem; color: var(--dark-400);">Smart Contract Language</div>
+                    </div>
+                    <div style="text-align:center; padding: 20px;">
+                        <div style="font-size: 2.5rem; margin-bottom: 10px;">🔷</div>
+                        <div style="font-weight: 600; margin-bottom: 4px;">Ethereum</div>
+                        <div style="font-size: 0.8rem; color: var(--dark-400);">Sepolia Testnet</div>
+                    </div>
+                    <div style="text-align:center; padding: 20px;">
+                        <div style="font-size: 2.5rem; margin-bottom: 10px;">🦊</div>
+                        <div style="font-weight: 600; margin-bottom: 4px;">MetaMask</div>
+                        <div style="font-size: 0.8rem; color: var(--dark-400);">Wallet Extension</div>
+                    </div>
+                    <div style="text-align:center; padding: 20px;">
+                        <div style="font-size: 2.5rem; margin-bottom: 10px;">⚡</div>
+                        <div style="font-weight: 600; margin-bottom: 4px;">ethers.js</div>
+                        <div style="font-size: 0.8rem; color: var(--dark-400);">Web3 Library</div>
+                    </div>
+                    <div style="text-align:center; padding: 20px;">
+                        <div style="font-size: 2.5rem; margin-bottom: 10px;">🎨</div>
+                        <div style="font-weight: 600; margin-bottom: 4px;">HTML / CSS / JS</div>
+                        <div style="font-size: 0.8rem; color: var(--dark-400);">Frontend Stack</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========== Footer ========== -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">
+                © 2026 <span class="gold">GoldVault</span>. Academic Project — Smart Contract Subject.
+            </p>
+            <ul class="footer-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="invest.html">Invest</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="history.html">History</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.7.0/ethers.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/goldprice.js"></script>
+    <script src="js/enhanced.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

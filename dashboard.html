@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | GoldVault — Decentralized Gold Investment</title>
+    <meta name="description"
+        content="View your gold investment portfolio, total ETH invested, and gold grams owned on the GoldVault Dashboard." />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/enhanced.css" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪙</text></svg>" />
+</head>
+
+<body class="has-ticker">
+
+    <!-- Particles -->
+    <div class="bg-particles" aria-hidden="true">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Network Warning -->
+    <div class="network-warning" id="network-warning">
+        ⚠️ You are not connected to the Sepolia Testnet.
+        <button class="btn btn-sm btn-primary" id="switch-network-btn" style="margin-left:12px;">Switch to
+            Sepolia</button>
+    </div>
+
+    <!-- ========== Navigation ========== -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon">🪙</div>
+                <span>GoldVault</span>
+            </a>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">🏠 Home</a></li>
+                <li><a href="invest.html">💰 Invest</a></li>
+                <li><a href="dashboard.html" class="active">📊 Dashboard</a></li>
+                <li><a href="history.html">📜 History</a></li>
+                <li><a href="about.html">ℹ️ About</a></li>
+            </ul>
+
+            <div style="display:flex;align-items:center;gap:8px;">
+                <button class="theme-toggle" aria-label="Toggle theme">
+                    <div class="toggle-thumb"></div>
+                </button>
+                <button class="btn-connect-nav btn-connect-wallet" id="nav-connect-btn">
+                    <span class="wallet-icon">🔗</span>
+                    <span>Connect Wallet</span>
+                </button>
+            </div>
+
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ========== Live Gold Price Ticker ========== -->
+    <div class="gold-ticker">
+        <div class="ticker-item">
+            <span class="ticker-label">Gold/oz:</span>
+            <span class="ticker-value" id="ticker-price-usd">Loading...</span>
+        </div>
+        <div class="ticker-divider"></div>
+        <div class="ticker-item">
+            <span class="ticker-label">Per Gram:</span>
+            <span class="ticker-value" id="ticker-per-gram">--</span>
+        </div>
+        <div class="ticker-divider"></div>
+        <div class="ticker-item">
+            <span class="ticker-label">₹/gram:</span>
+            <span class="ticker-value" id="ticker-price-inr">--</span>
+        </div>
+        <div class="ticker-divider hide-mobile"></div>
+        <div class="ticker-item hide-mobile">
+            <span class="ticker-label">Updated:</span>
+            <span class="ticker-value" id="ticker-time">--:--</span>
+        </div>
+        <div class="ticker-divider"></div>
+        <span class="ticker-status" id="ticker-status">● LOADING</span>
+    </div>
+
+    <!-- ========== Page Header ========== -->
+    <div class="page-header">
+        <div class="container">
+            <h1>📊 Investment <span
+                    style="background: var(--gradient-gold); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Dashboard</span>
+            </h1>
+            <p class="subtitle">View your portfolio, track investments, and manage withdrawals.</p>
+        </div>
+    </div>
+
+    <!-- ========== Dashboard Section ========== -->
+    <section class="dashboard-section">
+        <div class="container">
+
+            <!-- Stat Cards Row -->
+            <div class="dashboard-stats fade-in-up">
+                <!-- Wallet -->
+                <div class="dashboard-stat-card">
+                    <div class="stat-icon">👛</div>
+                    <div class="stat-title">Wallet</div>
+                    <div class="stat-value" id="stat-wallet" style="font-size: 1rem;">
+                        Not connected
+                    </div>
+                </div>
+
+                <!-- Total Invested -->
+                <div class="dashboard-stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-title">Total Invested</div>
+                    <div class="stat-value" id="stat-invested">
+                        0.000000 <span class="unit">ETH</span>
+                    </div>
+                </div>
+
+                <!-- Gold Owned -->
+                <div class="dashboard-stat-card">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-title">Gold Owned</div>
+                    <div class="stat-value" id="stat-gold">
+                        0 <span class="unit">grams</span>
+                    </div>
+                </div>
+
+                <!-- Last Investment -->
+                <div class="dashboard-stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-title">Investment Date</div>
+                    <div class="stat-value" id="stat-timestamp" style="font-size: 0.95rem;">
+                        N/A
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detail & Withdraw Grid -->
+            <div class="dashboard-actions fade-in-up" style="animation-delay: 0.15s;">
+
+                <!-- Investment Details Card -->
+                <div class="glass-card dashboard-detail-card glow">
+                    <h3>📋 Investment Details</h3>
+
+                    <div class="detail-row">
+                        <span class="detail-label">Wallet Address</span>
+                        <span class="detail-value" id="detail-wallet">Not connected</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="detail-label">Network</span>
+                        <span class="detail-value" id="detail-network">—</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="detail-label">Total ETH Invested</span>
+                        <span class="detail-value gold" id="detail-invested">0.000000 ETH</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="detail-label">Gold Grams Owned</span>
+                        <span class="detail-value gold" id="detail-gold">0 grams</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="detail-label">Investment Timestamp</span>
+                        <span class="detail-value" id="detail-timestamp">N/A</span>
+                    </div>
+
+                    <div style="margin-top: 20px;">
+                        <a href="invest.html" class="btn btn-primary btn-sm" style="width: 100%;">
+                            💰 Make New Investment
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Withdraw Card -->
+                <div class="glass-card withdraw-card glow">
+                    <div class="withdraw-icon">🏦</div>
+                    <h3 style="font-size: 1.3rem; margin-bottom: 8px;">Withdraw Funds</h3>
+                    <p>
+                        Withdraw your entire invested ETH from the smart contract.
+                        This action will transfer your funds back to your wallet.
+                    </p>
+                    <button class="btn btn-danger btn-lg" id="withdraw-btn" onclick="showWithdrawModal()">
+                        🏦 Withdraw Investment
+                    </button>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="glass-card glow" style="padding: 28px; text-align: center;">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 16px;">📋 Investment Tools</h3>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                        <button class="btn btn-report" id="download-report-btn">
+                            📄 Download Report (PDF)
+                        </button>
+                        <a href="history.html" class="btn btn-secondary">
+                            📜 View Transaction History
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========== Withdraw Confirmation Modal ========== -->
+    <div class="modal-overlay" id="withdraw-modal">
+        <div class="modal">
+            <div class="modal-icon">⚠️</div>
+            <h3>Confirm Withdrawal</h3>
+            <p>
+                Are you sure you want to withdraw your investment? This will call the
+                <code>withdraw()</code> function on the smart contract and transfer
+                your ETH back to your wallet.
+            </p>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="hideWithdrawModal()">Cancel</button>
+                <button class="btn btn-danger" onclick="confirmWithdraw()">Yes, Withdraw</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== Footer ========== -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">
+                © 2026 <span class="gold">GoldVault</span>. Academic Project — Smart Contract Subject.
+            </p>
+            <ul class="footer-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="invest.html">Invest</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="history.html">History</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.7.0/ethers.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/goldprice.js"></script>
+    <script src="js/enhanced.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

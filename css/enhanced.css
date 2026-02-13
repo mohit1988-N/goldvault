@@ -1,0 +1,600 @@
+/* ============================================================
+   GOLDVAULT — ENHANCED STYLES
+   Dark/Light Mode, Skeleton Screens, Confetti,
+   Transaction History, Charts, Price Alerts, and more.
+   ============================================================ */
+
+/* =============================================
+   1. LIGHT MODE THEME
+   ============================================= */
+[data-theme="light"] {
+    --dark-50: #1a1a2e;
+    --dark-100: #2d2d44;
+    --dark-200: #44445e;
+    --dark-300: #5c5c78;
+    --dark-400: #747492;
+    --dark-500: #8d8dac;
+    --dark-600: #a5a5c0;
+    --dark-700: #bdbdd4;
+    --dark-800: #d6d6e8;
+    --dark-900: #eeeef5;
+    --dark-950: #f5f5fa;
+    --dark-bg: #f0f0f5;
+
+    --glass-bg: rgba(255, 255, 255, 0.75);
+    --glass-border: rgba(255, 215, 0, 0.2);
+    --glass-blur: blur(20px);
+
+    --gradient-dark: linear-gradient(180deg, #f0f0f5 0%, #e8e8ef 100%);
+    --gradient-card: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
+    --gradient-gold-subtle: linear-gradient(135deg, rgba(255, 215, 0, 0.12) 0%, rgba(255, 165, 0, 0.05) 100%);
+
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.12);
+    --shadow-gold: 0 4px 30px rgba(255, 215, 0, 0.12);
+    --shadow-gold-lg: 0 8px 50px rgba(255, 215, 0, 0.2);
+}
+
+[data-theme="light"] body {
+    background: var(--dark-bg);
+    color: var(--dark-50);
+}
+
+[data-theme="light"] .navbar {
+    background: rgba(240, 240, 245, 0.9);
+    border-bottom-color: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .gold-ticker {
+    background: linear-gradient(90deg, rgba(255, 215, 0, 0.06) 0%, rgba(255, 165, 0, 0.03) 50%, rgba(255, 215, 0, 0.06) 100%);
+    border-bottom-color: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .glass-card {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(0, 0, 0, 0.06);
+    box-shadow: var(--shadow-sm);
+}
+
+[data-theme="light"] .stat-card {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .input-wrapper input {
+    background: rgba(0, 0, 0, 0.03);
+    border-color: rgba(0, 0, 0, 0.1);
+    color: var(--dark-50);
+}
+
+[data-theme="light"] .input-wrapper input:focus {
+    border-color: var(--gold-600);
+    background: rgba(255, 215, 0, 0.03);
+}
+
+[data-theme="light"] .footer {
+    background: rgba(0, 0, 0, 0.03);
+    border-top-color: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .modal-overlay {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="light"] .modal {
+    background: #fff;
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .nav-links li a {
+    color: var(--dark-300);
+}
+
+[data-theme="light"] .conversion-display {
+    background: rgba(255, 215, 0, 0.04);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .network-warning {
+    background: rgba(255, 82, 82, 0.08);
+    border-color: rgba(255, 82, 82, 0.2);
+}
+
+/* =============================================
+   2. THEME TOGGLE BUTTON
+   ============================================= */
+.theme-toggle {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 215, 0, 0.15);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    padding: 0 3px;
+    margin-left: 8px;
+}
+
+.theme-toggle:hover {
+    border-color: rgba(255, 215, 0, 0.3);
+}
+
+.theme-toggle .toggle-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--gradient-gold);
+    transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.theme-toggle .toggle-thumb::after {
+    content: '🌙';
+    font-size: 10px;
+}
+
+[data-theme="light"] .theme-toggle {
+    background: rgba(0, 0, 0, 0.06);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .theme-toggle .toggle-thumb {
+    transform: translateX(20px);
+}
+
+[data-theme="light"] .theme-toggle .toggle-thumb::after {
+    content: '☀️';
+}
+
+/* =============================================
+   3. SKELETON LOADING SCREENS
+   ============================================= */
+.skeleton {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: var(--radius-sm);
+}
+
+.skeleton::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(255, 215, 0, 0.04) 40%,
+            rgba(255, 215, 0, 0.08) 50%,
+            rgba(255, 215, 0, 0.04) 60%,
+            transparent 100%);
+    animation: skeletonShimmer 1.8s infinite;
+}
+
+@keyframes skeletonShimmer {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+[data-theme="light"] .skeleton {
+    background: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .skeleton::after {
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.5) 40%,
+            rgba(255, 255, 255, 0.8) 50%,
+            rgba(255, 255, 255, 0.5) 60%,
+            transparent 100%);
+}
+
+.skeleton-text {
+    height: 16px;
+    margin-bottom: 8px;
+    width: 80%;
+}
+
+.skeleton-text.short {
+    width: 50%;
+}
+
+.skeleton-text.full {
+    width: 100%;
+}
+
+.skeleton-box {
+    height: 120px;
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.skeleton-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+}
+
+.skeleton-card {
+    padding: 24px;
+    border-radius: var(--radius-lg);
+}
+
+/* =============================================
+   4. TRANSACTION HISTORY TABLE
+   ============================================= */
+.history-section {
+    padding: 40px 0 80px;
+}
+
+.history-table-wrapper {
+    overflow-x: auto;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--glass-border);
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+
+.history-table thead {
+    background: rgba(255, 215, 0, 0.06);
+}
+
+.history-table th {
+    padding: 14px 18px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--dark-300);
+    border-bottom: 1px solid var(--glass-border);
+    white-space: nowrap;
+}
+
+.history-table td {
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    white-space: nowrap;
+}
+
+.history-table tbody tr {
+    transition: background 0.2s;
+}
+
+.history-table tbody tr:hover {
+    background: rgba(255, 215, 0, 0.03);
+}
+
+.tx-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.tx-badge.invest {
+    background: rgba(0, 230, 118, 0.1);
+    color: var(--accent-green);
+}
+
+.tx-badge.withdraw {
+    background: rgba(255, 82, 82, 0.1);
+    color: var(--accent-red);
+}
+
+.tx-link {
+    color: var(--accent-blue);
+    text-decoration: none;
+    font-family: monospace;
+    font-size: 0.82rem;
+}
+
+.tx-link:hover {
+    text-decoration: underline;
+}
+
+.history-empty {
+    text-align: center;
+    padding: 60px 24px;
+    color: var(--dark-400);
+}
+
+.history-empty .empty-icon {
+    font-size: 3rem;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+/* History filters */
+.history-filters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 8px 18px;
+    border-radius: var(--radius-full);
+    font-size: 0.82rem;
+    font-weight: 500;
+    background: transparent;
+    color: var(--dark-300);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: rgba(255, 215, 0, 0.08);
+    color: var(--gold-400);
+    border-color: var(--glass-border);
+}
+
+/* =============================================
+   5. GOLD PRICE CHART
+   ============================================= */
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    padding: 16px 0;
+}
+
+.chart-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.chart-period-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.chart-tab {
+    padding: 6px 16px;
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    font-weight: 500;
+    background: transparent;
+    color: var(--dark-400);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.chart-tab:hover,
+.chart-tab.active {
+    background: rgba(255, 215, 0, 0.1);
+    color: var(--gold-400);
+    border-color: var(--gold-500);
+}
+
+/* =============================================
+   6. PRICE ALERT BADGE
+   ============================================= */
+.price-alert-banner {
+    display: none;
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    background: rgba(13, 18, 37, 0.95);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 16px 20px;
+    max-width: 360px;
+    box-shadow: var(--shadow-lg);
+    animation: slideInRight 0.4s ease-out;
+}
+
+.price-alert-banner.show {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.price-alert-banner .alert-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.price-alert-banner .alert-body h4 {
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+    color: var(--gold-400);
+}
+
+.price-alert-banner .alert-body p {
+    font-size: 0.8rem;
+    color: var(--dark-300);
+    line-height: 1.5;
+}
+
+.price-alert-banner .alert-close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    background: none;
+    border: none;
+    color: var(--dark-400);
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(120%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* =============================================
+   7. PDF REPORT BUTTON
+   ============================================= */
+.btn-report {
+    background: linear-gradient(135deg, #448AFF 0%, #2962FF 100%);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(68, 138, 255, 0.3);
+}
+
+.btn-report:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(68, 138, 255, 0.4);
+}
+
+/* =============================================
+   8. 404 PAGE
+   ============================================= */
+.error-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 24px;
+    background: var(--dark-bg);
+}
+
+.error-page .error-code {
+    font-family: var(--font-heading);
+    font-size: clamp(6rem, 20vw, 12rem);
+    font-weight: 900;
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 16px;
+    filter: drop-shadow(0 0 40px rgba(255, 215, 0, 0.2));
+}
+
+.error-page .error-title {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+    color: var(--dark-100);
+}
+
+.error-page .error-desc {
+    color: var(--dark-400);
+    max-width: 400px;
+    margin: 0 auto 32px;
+    line-height: 1.7;
+}
+
+.error-page .error-vault {
+    font-size: 4rem;
+    margin-bottom: 24px;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* =============================================
+   9. ENHANCED COLOR ACCENTS
+   ============================================= */
+/* Gradient borders on hover */
+.glass-card.glow:hover {
+    border-image: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(255, 165, 0, 0.1)) 1;
+    border-image-slice: 1;
+}
+
+/* Improved stat cards with gradient top border */
+.dashboard-stat-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.dashboard-stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-gold);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.dashboard-stat-card:hover::before {
+    opacity: 1;
+}
+
+/* Improved button hover glow */
+.btn-primary:hover {
+    box-shadow: var(--shadow-gold-lg), 0 0 30px rgba(255, 215, 0, 0.15);
+}
+
+/* Page section dividers with gold accents */
+.section-divider {
+    width: 60px;
+    height: 3px;
+    background: var(--gradient-gold);
+    border-radius: 3px;
+    margin: 0 auto 24px;
+}
+
+/* Enhanced card shadows on hover */
+.glass-card:hover {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 215, 0, 0.1);
+}
+
+[data-theme="light"] .glass-card:hover {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(255, 215, 0, 0.15);
+}
+
+/* =============================================
+   10. RESPONSIVE ADDITIONS
+   ============================================= */
+@media (max-width: 768px) {
+    .history-filters {
+        gap: 8px;
+    }
+
+    .filter-btn {
+        padding: 6px 14px;
+        font-size: 0.78rem;
+    }
+
+    .chart-container {
+        height: 220px;
+    }
+
+    .price-alert-banner {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        max-width: unset;
+    }
+}

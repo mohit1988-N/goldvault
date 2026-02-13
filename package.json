@@ -1,0 +1,31 @@
+{
+  "name": "goldvault-backend",
+  "version": "1.0.0",
+  "description": "GoldVault - Decentralized Gold Investment Smart Contract Backend",
+  "scripts": {
+    "dev": "npx live-server --port=8080 --no-browser",
+    "compile": "npx hardhat compile",
+    "test": "npx hardhat test",
+    "coverage": "npx hardhat coverage",
+    "deploy:sepolia": "npx hardhat run scripts/deploy.js --network sepolia",
+    "deploy:localhost": "npx hardhat run scripts/deploy.js --network localhost",
+    "node": "npx hardhat node",
+    "verify": "npx hardhat verify --network sepolia"
+  },
+  "keywords": [
+    "ethereum",
+    "solidity",
+    "hardhat",
+    "gold",
+    "investment",
+    "web3"
+  ],
+  "author": "GoldVault Academic Project",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "hardhat": "^2.19.0",
+    "dotenv": "^16.3.1",
+    "live-server": "^1.2.2"
+  }
+}
